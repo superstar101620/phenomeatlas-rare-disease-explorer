@@ -1,0 +1,16 @@
+Place your 4 real dataset files directly in this "data/" folder,
+using EXACTLY these file names:
+
+  1. hp.obo                 -> Human Phenotype Ontology
+  2. phenotype.hpoa         -> Disease <-> Phenotype (symptom) associations
+  3. genes_to_disease.txt   -> Disease <-> Gene associations
+  4. inheritance.xml        -> Orphanet inheritance data
+
+After the files are here, run:
+    python -m src.build_database
+
+This creates rare_disease.db (a SQLite database) in this same folder.
+That .db file is what the Streamlit app actually reads from -- it is
+built automatically, you do not create it by hand.
+
+You can delete this .txt file once your real data is in place.

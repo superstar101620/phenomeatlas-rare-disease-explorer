@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------
+# Data: large raw source files and the built database stay local.
+# See data/PUT_YOUR_DATA_FILES_HERE.txt and README section 5.
+# ---------------------------------------------------------------
+data/*.obo
+data/*.hpoa
+data/*.txt
+data/*.xml
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.building
+!data/PUT_YOUR_DATA_FILES_HERE.txt
+
+# ---------------------------------------------------------------
+# Secrets: never commit API keys or local credentials
+# ---------------------------------------------------------------
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ---------------------------------------------------------------
+# Python / tooling
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Local Streamlit config (may hold machine-specific settings)
+.streamlit/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch folders
+_to_delete/

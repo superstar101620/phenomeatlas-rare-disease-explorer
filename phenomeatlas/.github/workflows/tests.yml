@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      # The raw datasets and rare_disease.db are not committed (see .gitignore),
+      # so database-backed tests skip themselves; parser, evidence, data-quality
+      # and Research Chat safety tests run in full. No API key is needed.
+      - name: Run tests
+        run: pytest
